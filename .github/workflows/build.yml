@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -29,3 +32,10 @@ jobs:
         with:
           name: Darna-TV-apk
           path: Darna-TV.apk
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest Darna-TV.apk --title "دارنا - آخر نسخة" --notes "ملف التثبيت للتلفاز" --target ${{ github.sha }}
