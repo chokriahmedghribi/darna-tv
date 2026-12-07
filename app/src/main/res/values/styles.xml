@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="DarnaTheme" parent="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@color/night</item>
+        <item name="android:colorAccent">@color/sidi</item>
+    </style>
+    <color name="night">#07132A</color>
+    <color name="sidi">#2B7DE9</color>
+</resources>

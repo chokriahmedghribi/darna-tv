@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دارنا</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- ═════════ الشاشة الرئيسية ═════════ -->
+  <section id="home" class="layer open">
+    <div class="bg" id="homeBg"></div>
+    <div class="bgShade"></div>
+    <div class="band"></div>
+
+    <header class="top">
+      <div class="brand">
+        <div class="logo"><svg viewBox="0 0 64 64"><path d="M10 58V30Q10 8 32 8Q54 8 54 30V58Z" fill="#1E6FD9"/><path d="M18 58V32Q18 16 32 16Q46 16 46 32V58Z" fill="#0B1A33"/><circle cx="38" cy="30" r="8" fill="#FBEFC8"/><circle cx="41" cy="28" r="7" fill="#0B1A33"/></svg></div>
+        <div>
+          <div class="greet" id="greet">مساء الياسمين</div>
+          <div class="sub" id="citySub">تونس</div>
+        </div>
+      </div>
+      <div class="topLeft">
+        <div class="chip" id="weatherChip"></div>
+        <button class="f iconBtn" id="btnSettings" data-act="settings" aria-label="الإعدادات">
+          <svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm7.4-2.5.1-1-.1-1 2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3h-4l-.4 2.6c-.6.3-1.2.6-1.7 1l-2.5-1-2 3.5L6.6 11l-.1 1 .1 1-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1L11 21h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5Z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="hero">
+      <div class="clockBox">
+        <div class="clock"><span id="clock">18:20</span><span class="ampm" id="ampm"></span></div>
+        <div class="dates">
+          <span id="hijri">27 جمادى الآخرة 1448</span>
+          <span class="dot">•</span>
+          <span id="greg">الإثنين 7 ديسمبر 2026</span>
+        </div>
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <div class="prayerCard glass" id="prayerCard">
+        <div class="pcTop">
+          <div class="ring">
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="ringBg"/><circle cx="60" cy="60" r="52" class="ringFg" id="ringFg"/></svg>
+            <div class="ringIcon" id="ringIcon"></div>
+          </div>
+          <div class="pcText">
+            <div class="pcLabel" id="pcLabel">الصلاة القادمة</div>
+            <div class="pcName"><span id="nextName">العشاء</span> <span class="pcTime" id="nextTime">18:35</span></div>
+            <div class="pcCount" id="nextCount">بعد 15 دقيقة</div>
+          </div>
+        </div>
+        <div class="plist" id="plist"></div>
+      </div>
+    </div>
+
+    <div class="row appsRow">
+      <div class="rowTitle">تطبيقاتك</div>
+      <div class="apps" id="apps"></div>
+    </div>
+
+    <div class="row cardsRow">
+      <button class="f card glass" id="cardMsg" data-act="message">
+        <div class="cIcon c1"><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4V6a2 2 0 0 1 2-2Z" fill="currentColor"/></svg></div>
+        <div class="cBody">
+          <div class="cTitle">رسالة العائلة</div>
+          <div class="cText" id="msgPreview">أرسل رسالة من هاتفك تظهر هنا</div>
+        </div>
+      </button>
+      <button class="f card glass" id="cardAdhkar" data-act="adhkar">
+        <div class="cIcon c2"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 6.6 17.5A8 8 0 0 1 12 2Z" fill="currentColor"/></svg></div>
+        <div class="cBody">
+          <div class="cTitle" id="adhkarTitle">أذكار المساء</div>
+          <div class="cText" id="adhkarSub">13 ذكراً · اضغط للبدء</div>
+        </div>
+      </button>
+      <button class="f card glass" id="cardWeather" data-act="none">
+        <div class="cIcon c3" id="wIcon"></div>
+        <div class="cBody">
+          <div class="cTitle" id="wTitle">الطقس</div>
+          <div class="wDays" id="wDays">…</div>
+        </div>
+      </button>
+      <button class="f card glass art" id="cardArt" data-act="ambient">
+        <div class="artThumb" id="artThumb"></div>
+        <div class="cBody">
+          <div class="cTitle">اللوحة الجدارية</div>
+          <div class="cText" id="artName">سيدي بوسعيد ليلاً</div>
+        </div>
+      </button>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </section>
+
+  <!-- ═════════ كل التطبيقات ═════════ -->
+  <section id="allApps" class="layer panel">
+    <div class="panelHead"><h2>كل التطبيقات</h2><div class="hint">اضغط رجوع للعودة</div></div>
+    <div class="grid" id="appsGrid"></div>
+  </section>
+
+  <!-- ═════════ الأذكار ═════════ -->
+  <section id="adhkar" class="layer panel adhkarPanel">
+    <div class="panelHead">
+      <h2 id="adhkarHead">أذكار الصباح</h2>
+      <div class="tabs">
+        <button class="f tab" data-adhkar="morning">الصباح</button>
+        <button class="f tab" data-adhkar="evening">المساء</button>
+      </div>
+    </div>
+    <div class="dhikrWrap">
+      <button class="f dhikr" id="dhikrCard">
+        <div class="dSrc" id="dSrc"></div>
+        <div class="dText" id="dText"></div>
+        <div class="dCount"><span id="dNow">0</span><span class="dOf">/</span><span id="dOf">1</span></div>
+        <div class="dHint">اضغط OK للعدّ · ◀ ▶ للتنقل</div>
+      </button>
+    </div>
+    <div class="dots" id="dDots"></div>
+  </section>
+
+  <!-- ═════════ رسالة العائلة ═════════ -->
+  <section id="message" class="layer panel">
+    <div class="panelHead"><h2>رسالة العائلة</h2><div class="hint">تظهر الرسالة على الشاشة الرئيسية</div></div>
+    <div class="msgGrid">
+      <div class="msgMain glass">
+        <div class="msgBig" id="msgBig">لا توجد رسائل بعد</div>
+        <div class="msgMeta" id="msgMeta"></div>
+        <div class="msgHist" id="msgHist"></div>
+      </div>
+      <div class="msgSide glass">
+        <div class="qr" id="qr"></div>
+        <div class="qrT">امسح الرمز بهاتفك</div>
+        <div class="qrS">واكتب رسالة تصل التلفاز فوراً</div>
+        <div class="qrUrl" id="qrUrl"></div>
+        <input class="f input" id="msgInput" placeholder="أو اكتب هنا من الريموت…" maxlength="140">
+        <div class="btnRow">
+          <button class="f btn" data-act="sendLocal">نشر الرسالة</button>
+          <button class="f btn ghost" data-act="clearMsg">مسح</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ الإعدادات ═════════ -->
+  <section id="settings" class="layer panel">
+    <div class="panelHead"><h2>الإعدادات</h2><div class="hint">◀ ▶ لتغيير القيمة</div></div>
+    <div class="setList" id="setList"></div>
+  </section>
+
+  <!-- ═════════ اللوحة الجدارية ═════════ -->
+  <section id="ambient" class="layer">
+    <div class="scene" id="scene"></div>
+    <div class="petals" id="petals"></div>
+    <div class="ambPill" id="ambPill">
+      <span class="ambClock" id="ambClock">21:40</span>
+      <span class="ambSep"></span>
+      <span id="ambNext">الفجر 05:46</span>
+    </div>
+    <div class="ambMsg" id="ambMsg"></div>
+    <div class="ambName" id="ambName"></div>
+    <div class="dim" id="dim"></div>
+    <div class="bright" id="bright"><div class="bTrack"><div class="bFill" id="bFill"></div></div><span id="bVal">100%</span></div>
+  </section>
+
+  <!-- ═════════ تنبيه الأذان ═════════ -->
+  <section id="alert" class="layer">
+    <div class="alertBox">
+      <div class="alertOrn"><svg viewBox="-100 -100 200 200"><g fill="none" stroke="#E9B949" stroke-width="5"><rect x="-62" y="-62" width="124" height="124"/><rect x="-62" y="-62" width="124" height="124" transform="rotate(45)"/><circle r="40" stroke-width="3"/></g><g fill="#E9B949" opacity=".9"><circle r="14"/></g><g fill="#FBEFC8"><circle cy="-88" r="6"/><circle cy="88" r="6"/><circle cx="-88" r="6"/><circle cx="88" r="6"/></g></svg></div>
+      <div class="alertSmall" id="alSmall">حان الآن موعد</div>
+      <div class="alertBig" id="alBig">صلاة العشاء</div>
+      <div class="alertTime" id="alTime">18:35</div>
+      <div class="alertIqama" id="alIqama">الإقامة بعد 10:00</div>
+      <div class="alertHint">اضغط أي زر للإغلاق</div>
+    </div>
+  </section>
+
+</div>
+<script src="data.js"></script>
+<script src="prayer.js"></script>
+<script src="scenes.js"></script>
+<script src="qrcode.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

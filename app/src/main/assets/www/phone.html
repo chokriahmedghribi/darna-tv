@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دارنا · رسالة للتلفاز</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: system-ui, 'Segoe UI', Tahoma, sans-serif; background: linear-gradient(160deg, #07132A, #123A6B); color: #F4F1EA; min-height: 100vh; padding: 28px 20px; }
+  .band { height: 8px; border-radius: 4px; margin-bottom: 26px; background: repeating-linear-gradient(45deg, #E9B949 0 8px, #1E5FC4 8px 16px); }
+  h1 { font-size: 28px; color: #FBEFC8; }
+  p.s { opacity: .7; margin: 6px 0 22px; font-size: 15px; }
+  label { display: block; font-size: 14px; opacity: .75; margin: 14px 0 6px; }
+  input, textarea { width: 100%; padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,.15); background: rgba(255,255,255,.08); color: inherit; font: inherit; font-size: 18px; }
+  textarea { height: 120px; resize: none; }
+  .quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .quick button { padding: 9px 14px; border-radius: 30px; border: 1px solid rgba(233,185,73,.4); background: rgba(233,185,73,.12); color: #FFE2A0; font: inherit; font-size: 15px; }
+  .send { width: 100%; margin-top: 22px; padding: 16px; border: 0; border-radius: 16px; background: #2B7DE9; color: #fff; font: inherit; font-size: 20px; font-weight: 700; }
+  .ok { text-align: center; margin-top: 16px; font-size: 17px; min-height: 24px; color: #7BE0AE; }
+</style>
+</head>
+<body>
+  <div class="band"></div>
+  <h1>💌 رسالة لشاشة الدار</h1>
+  <p class="s">تظهر رسالتك على التلفاز فوراً</p>
+
+  <label for="from">اسمك</label>
+  <input id="from" placeholder="مثلاً: ماما" maxlength="30">
+
+  <label for="text">الرسالة</label>
+  <textarea id="text" placeholder="اكتب رسالتك…" maxlength="140"></textarea>
+
+  <div class="quick">
+    <button data-t="العشاء جاهز، تعالوا 🍲">العشاء جاهز 🍲</button>
+    <button data-t="حان وقت الصلاة 🕌">وقت الصلاة 🕌</button>
+    <button data-t="وقت النوم يا أولاد 🌙">وقت النوم 🌙</button>
+    <button data-t="راجع للدار بعد شوية 🚗">راجع للدار 🚗</button>
+    <button data-t="نحبكم برشا ❤️">نحبكم برشا ❤️</button>
+  </div>
+
+  <button class="send" id="send">إرسال إلى التلفاز</button>
+  <div class="ok" id="ok"></div>
+
+<script>
+  var from = document.getElementById('from'), text = document.getElementById('text'), ok = document.getElementById('ok');
+  try { from.value = localStorage.getItem('darnaFrom') || ''; } catch (e) {}
+  document.querySelectorAll('.quick button').forEach(function (b) { b.onclick = function () { text.value = b.dataset.t; text.focus(); }; });
+  document.getElementById('send').onclick = function () {
+    var t = text.value.trim(); if (!t) { text.focus(); return; }
+    try { localStorage.setItem('darnaFrom', from.value.trim()); } catch (e) {}
+    ok.style.color = '#FBEFC8'; ok.textContent = 'جاري الإرسال…';
+    fetch('/msg', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: t, from: from.value.trim() }) })
+      .then(function (r) { if (!r.ok) throw 0; ok.style.color = '#7BE0AE'; ok.textContent = 'وصلت الرسالة ✓'; text.value = ''; })
+      .catch(function () { ok.style.color = '#FF9C7C'; ok.textContent = 'تعذّر الإرسال، تأكد أن الهاتف على نفس شبكة الواي فاي'; });
+  };
+</script>
+</body>
+</html>
