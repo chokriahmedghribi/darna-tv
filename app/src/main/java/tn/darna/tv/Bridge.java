@@ -97,6 +97,18 @@ public class Bridge {
         });
     }
 
+    /** فتح إعدادات نظام التلفاز */
+    @JavascriptInterface
+    public void openSystemSettings() {
+        act.runOnUiThread(() -> {
+            try {
+                act.startActivity(new Intent(android.provider.Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            } catch (Exception e) {
+                try { act.startActivity(new Intent("android.settings.SETTINGS").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (Exception ignored) { }
+            }
+        });
+    }
+
     /** عنوان صفحة إرسال الرسائل من الهاتف */
     @JavascriptInterface
     public String getServerUrl() {

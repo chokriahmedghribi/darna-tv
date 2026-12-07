@@ -278,6 +278,7 @@
     else if (act === 'testAlert') { var n = new Date(); showAdhan(D.prayers[5], n); }
     else if (act === 'ambientNow') { close(); openAmbient(false); }
     else if (act === 'weather') refreshWeather(true);
+    else if (act === 'sysSettings') { if (isTV) A.openSystemSettings(); else toast('⚙️ يفتح إعدادات التلفاز (في الجهاز)'); }
   }
 
   /* ───────── التطبيقات ───────── */
@@ -309,7 +310,7 @@
     html += '<button class="f app all" data-act="allApps"><div><svg viewBox="0 0 24 24" fill="#fff"><circle cx="5" cy="5" r="2.2"/><circle cx="12" cy="5" r="2.2"/><circle cx="19" cy="5" r="2.2"/><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="12" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/></svg><div class="an">كل التطبيقات</div></div></button>';
     $('apps').innerHTML = html;
   }
-  function renderAllApps() { $('appsGrid').innerHTML = apps.map(appTile).join(''); $('appsGrid').style.cssText = 'max-height:860px;overflow:hidden;padding:10px'; }
+  function renderAllApps() { $('appsGrid').innerHTML = '<button class="f app all" data-act="sysSettings"><div><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm7.4-2.5.1-1-.1-1 2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3h-4l-.4 2.6c-.6.3-1.2.6-1.7 1l-2.5-1-2 3.5L6.6 11l-.1 1 .1 1-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1L11 21h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5Z"/></svg><div class="an">إعدادات التلفاز</div></div></button>' + apps.map(appTile).join(''); $('appsGrid').style.cssText = 'max-height:860px;overflow:hidden;padding:10px'; }
   function launch(pkg) {
     launches[pkg] = (launches[pkg] || 0) + 1; save('launch', launches);
     if (isTV) A.launch(pkg); else toast('▶ فتح ' + (apps.find(function (a) { return a.pkg === pkg; }) || {}).label + ' (في التلفاز)');
@@ -584,6 +585,7 @@
   var minsOpts = function (list, zero) { return list.map(function (v) { return { v: v, t: v === 0 ? zero : v + ' دقيقة' }; }); };
   var offOpts = []; for (var o = -10; o <= 10; o++) offOpts.push({ v: o, t: (o > 0 ? '+' : '') + o + ' د' });
   var SETTINGS = [
+    { act: 'sysSettings', l: '⚙️ إعدادات التلفاز (الواي فاي، الصوت، المدخلات…)' },
     { sec: 'الموقع والمواقيت' },
     { k: 'city', l: 'المدينة', o: D.cities.map(function (c) { return { v: c.id, t: c.name }; }) },
     { k: 'method', l: 'طريقة الحساب', o: D.methods.map(function (m) { return { v: m.id, t: m.name }; }) },
